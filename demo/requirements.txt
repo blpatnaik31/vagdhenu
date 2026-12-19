@@ -8,7 +8,7 @@ spaces
 torch==2.8.0
 torchaudio==2.8.0
 git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7
-transformers==4.46.3
+transformers==5.10.1
 accelerate==0.34.2
 vocos==0.1.0
 x-transformers==2.19.7
