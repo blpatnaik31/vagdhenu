@@ -11,6 +11,14 @@ Sanskrit chant text-to-speech: inference, demo and training code. This is a fork
 | `scripts/` | Environment setup and weight download | |
 | `docs/` | Project page and technical report | the relevant section of `docs/TECH_REPORT.md` |
 
+## Find code with the knowledge graph first
+For questions about how code works or what uses it, check the local graph before opening files:
+- `~/GitHub/graphify/.venv/bin/graphify query "vagdhenu <topic or symbol>" --graph ~/GitHub/graphify-out/graph.json --budget 800`
+- `~/GitHub/graphify/.venv/bin/graphify affected "detect_meter_key" --graph ~/GitHub/graphify-out/graph.json` (what uses a symbol; `explain` describes it)
+
+One graph call is usually enough. Then read only the lines it points to, not whole files. Results can include other projects; ignore those. For an exact name or text match, plain `grep` is fine.
+The graph can be out of date: trust the source, and use `grep` for files changed recently. Refresh it after larger changes with `cd ~/GitHub && GRAPHIFY_VIZ_NODE_LIMIT=20000 graphify/.venv/bin/graphify update .` If the graph is missing, search normally.
+
 ## Commands (neither run here: they need Python 3.10, a CUDA 12.1 GPU and downloads)
 - Setup: `bash scripts/setup.sh` (installs packages and downloads weights to `models/`).
 - Render: `python src/render.py --shard examples/sample_shard.json --results /tmp/res.json --outdir out`
